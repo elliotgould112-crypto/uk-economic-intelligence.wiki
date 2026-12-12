@@ -334,3 +334,39 @@ Historical workbook inventories will be inspected before implementing compatibil
 **How did you handle historical schema evolution?**
 
 I tested each annual publication independently rather than assuming the current source structure applied historically. This revealed a compatibility boundary between the 2022 and 2023 releases. I isolated the failure to workbook discovery and began investigating the original archive structures before modifying the parser.
+
+### Root cause analysis — Historical ASHE compatibility
+
+**Date:** 12 December 2026
+
+Inspection of all twelve annual archive inventories established that:
+
+- Editions from 2015–2022 use legacy XLS workbooks.
+- Editions from 2023–2026 use modern XLSX workbooks.
+- The 2022 edition contains workbooks within a nested archive directory.
+- Required Table 8.7a and 8.7b naming conventions remain consistent.
+- All twelve archives passed integrity validation.
+
+The original validation script excluded legacy XLS files during workbook discovery.
+
+### ED-033 — Multi-format Excel support
+
+**Decision:** Support both XLS and XLSX source workbooks without converting the original files.
+
+**Implementation:**
+
+- Introduce xlrd as a project dependency.
+- Retain openpyxl for modern Excel workbooks.
+- Extend workbook discovery to recognise both extensions.
+- Allow pandas to select the appropriate parsing engine.
+- Preserve existing schema and cardinality validation.
+
+**Rationale:** Historical source compatibility should be handled programmatically rather than through manual file conversion.
+
+**Status:** Implementation proposed; historical worksheet validation pending.
+
+### Interview question
+
+**How did you accommodate historical changes in source file formats?**
+
+During historical ASHE backfilling, validation failed for publications before 2023. I isolated the problem to workbook discovery, inspected the archive inventories and identified a transition from XLS to XLSX. I extended the parser to support both formats while retaining the original source files and existing data quality checks.

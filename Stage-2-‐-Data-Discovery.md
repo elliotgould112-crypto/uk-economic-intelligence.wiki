@@ -585,3 +585,33 @@ Archived diagnostic scripts are distinguished from active ingestion and transfor
 - Confirm post-recovery geographical coverage statistics.
 - Acquire authoritative geographical reference data.
 - Implement production ingestion and transformation tests in subsequent stages.
+
+### Stage 2.7 — Private rental price source discovery
+
+**Date:** 12 December 2026
+
+#### Source findings
+
+- Identified the ONS Price Index of Private Rents monthly statistical dataset.
+- Confirmed successful HTTP access.
+- Discovered 33 published editions spanning March 2024 to November 2026.
+- Identified inconsistent source filename conventions.
+- Latest published workbook approximately 18 MB.
+
+### ED-044 — Dynamic rental publication discovery
+
+Discover release dates and download URLs directly from the ONS publication page rather than constructing filenames from assumed naming conventions.
+
+### ED-045 — Latest-release acquisition strategy
+
+Initially acquire the latest PIPR workbook and establish its historical observation coverage before determining whether earlier publications are required.
+
+Publication history must not be confused with economic observation history.
+
+### ED-046 — Reusable Excel profiling
+
+Introduce a generic Excel workbook profiler using Calamine.
+
+Reuse common profiling functionality across statistical datasets rather than developing unnecessary source-specific diagnostic scripts.
+
+**Status:** Source discovery complete. Downloader and workbook profiling implementation pending execution validation.

@@ -481,3 +481,39 @@ Revised statistical publications may report historical economic observations usi
 - Inspect 2015 uncoded geographical aggregates.
 - Acquire authoritative geographical history and lookup data.
 - Verify boundary vintages across economic sources.
+
+### Incident — Missing geographical identifiers in ASHE 2015
+
+**Date:** 12 December 2026
+
+Historical profiling established that national and regional earnings observations were published in the 2015 edition without corresponding geographical identifiers.
+
+The original validation process excluded these observations because it required valid GSS codes.
+
+The economic estimates and corresponding statistical quality measures were present in the original workbooks.
+
+### ED-039 — Controlled geographical identifier recovery
+
+Use an explicit reference lookup to recover missing national and regional geographical identifiers.
+
+Mappings are based on established UK geographical codes.
+
+Only missing identifiers are eligible for recovery. Existing published identifiers must not be overwritten.
+
+Unrecognised observations must not receive invented geographical codes.
+
+### ED-040 — Geographical identifier lineage
+
+Preserve the original geographical identifier alongside its normalised value.
+
+Record whether the analytical identifier originated directly from the source or was assigned through a controlled reference lookup.
+
+Implement geographical normalisation as a reusable utility rather than duplicating transformation logic.
+
+**Status:** Implementation proposed; recovery validation pending.
+
+### Interview question
+
+**How do you handle missing dimension keys?**
+
+I investigate whether the underlying observation is missing or whether only its identifier is unavailable. In the historical ASHE data, economic observations were present without geographical codes. I implemented a controlled reference lookup to recover identifiers while preserving the original source values and recording transformation lineage.

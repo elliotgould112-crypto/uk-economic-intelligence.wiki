@@ -370,3 +370,37 @@ The original validation script excluded legacy XLS files during workbook discove
 **How did you accommodate historical changes in source file formats?**
 
 During historical ASHE backfilling, validation failed for publications before 2023. I isolated the problem to workbook discovery, inspected the archive inventories and identified a transition from XLS to XLSX. I extended the parser to support both formats while retaining the original source files and existing data quality checks.
+
+### Milestone — Historical ASHE validation completed
+
+**Date:** 12 December 2026
+
+**Status:** Complete.
+
+All twelve preferred annual ASHE editions covering 2015–2026 successfully passed historical validation following the introduction of legacy XLS support.
+
+#### Final validation results
+
+- Annual editions validated: 12/12.
+- Geography-year observations: 4,912.
+- Valid numeric median earnings estimates: 4,754.
+- Missing or suppressed estimates: 158.
+- Duplicate geographical keys within editions: 0.
+- Unmatched earnings and CV records: 0.
+- Join completeness: 100%.
+
+### ED-034 — Historical geographical coverage
+
+The number of published geographical observations varies across annual editions.
+
+Historical geographical identifiers and administrative boundary changes must be considered when constructing the shared geography dimension.
+
+### Technical debt — Excel parsing dependencies
+
+Pandas generated deprecation warnings when using the xlrd engine.
+
+The current implementation remains functional. Migration to python-calamine will be evaluated during production ingestion development.
+
+### Outcome
+
+The platform now has a validated historical earnings source supporting geographical analysis, statistical quality assessment and future housing affordability calculations.

@@ -164,3 +164,51 @@ I standardise observations to a shared reporting-period key while retaining thei
 ### Next milestone
 
 Automated discovery and acquisition of ONS ASHE provisional and revised earnings editions.
+
+### Milestone — ASHE workbook discovery
+
+**Date:** 12 December 2026
+
+Successfully inspected the internal workbook structures of the 2025 revised and 2026 provisional ASHE Table 8 archives.
+
+Both editions contain workbooks covering multiple earnings and working-hours measures, with separate population worksheets.
+
+### ED-021 — Earnings measure selection
+
+Table 8.7a (gross annual pay), using the Full-Time worksheet, was selected as the primary earnings source for housing affordability analysis.
+
+Residence-based earnings were selected to align the earnings population geographically with local housing costs.
+
+Other employment categories and earnings measures remain available for future analytical expansion.
+
+### ED-022 — Statistical uncertainty
+
+Table 8.7b contains coefficients of variation associated with annual pay estimates.
+
+The proposed analytical model will retain statistical quality information alongside earnings estimates, subject to validation of the workbook contents.
+
+This will allow downstream reporting and AI-generated answers to communicate uncertainty rather than presenting all estimates as equally reliable.
+
+### ED-023 — Spreadsheet schema discovery
+
+Statistical spreadsheets will initially be inspected without assuming a predefined header row.
+
+Raw cell inspection will establish the location of headers, geographical identifiers, observations, suppression symbols and methodological notes before transformation logic is developed.
+
+### Interview questions
+
+**Why use residence-based rather than workplace-based earnings?**
+
+Residence-based earnings provide a more relevant comparison between the earnings of people living in an area and local housing costs.
+
+**What is the coefficient of variation?**
+
+It measures the standard error of a statistical estimate relative to the magnitude of that estimate.
+
+**Why inspect spreadsheets with header=None?**
+
+Statistical workbooks often contain introductory text, merged cells and multi-row headers. Reading the raw cell structure prevents premature assumptions about the physical schema.
+
+**Why preserve entire source archives when only one workbook is currently required?**
+
+Preserving the complete source supports reproducibility, auditing and future analytical expansion.

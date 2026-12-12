@@ -110,3 +110,57 @@ Combining overlapping geographical levels can introduce double-counting and misl
 **How do you prevent incomplete downloads from being consumed downstream?**
 
 Files are initially written to temporary locations and moved into their final locations only after the download completes successfully.
+
+### Milestone — HPI source profiling completed
+
+**Date:** 12 December 2026
+
+The full UK House Price Index dataset was successfully downloaded and profiled.
+
+Results:
+
+- 152,730 observations.
+- 54 source columns.
+- 405 distinct geographical identifiers.
+- No duplicate rows.
+- No duplicate geographical area and reporting month combinations.
+- Historical coverage from April 1968 to September 2026.
+- Raw file size of 33.61 MB.
+- Pandas memory consumption of 67.37 MB.
+
+### Key findings
+
+The source contains overlapping geographical aggregation levels and substantial differences in metric availability.
+
+The combination of geographical code and reporting month was validated as a unique composite candidate key within the inspected release.
+
+The Bank of England monthly continuity tests also passed, confirming unique, chronological month-end observations with no missing months.
+
+### Engineering decisions
+
+- Standardise monthly reporting periods to month-start dates.
+- Preserve meaningful null values.
+- Explicitly classify geographical aggregation levels.
+- Introduce release-aware historical data storage.
+
+### Interview questions
+
+**How did you establish the grain of your fact table?**
+
+I profiled the source data and tested candidate composite keys. The combination of geographical identifier and reporting month uniquely identified each record within the inspected HPI release.
+
+**Why would you not replace null values with zero?**
+
+A missing observation and an observed value of zero represent different business meanings. Replacing null values indiscriminately can distort analytical results.
+
+**How will you handle revised historical data?**
+
+The proposed architecture preserves source releases in Bronze and selects appropriate observation versions downstream, maintaining provenance while preventing duplicate analytical records.
+
+**How do you integrate datasets with different date conventions?**
+
+I standardise observations to a shared reporting-period key while retaining their original source dates.
+
+### Next milestone
+
+Automated discovery and acquisition of ONS ASHE provisional and revised earnings editions.

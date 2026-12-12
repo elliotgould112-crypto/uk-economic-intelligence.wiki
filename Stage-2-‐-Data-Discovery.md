@@ -302,3 +302,35 @@ Existing archive validation and skip logic allow interrupted backfills to resume
 **How do you handle API rate limiting and transient network failures in ingestion pipelines?**
 
 During historical data acquisition, I encountered HTTP 429 responses from the ONS. I introduced bounded automatic retries, exponential backoff and support for server-provided Retry-After headers. Existing archive validation and idempotent acquisition logic allowed the interrupted backfill to resume without duplicating previously acquired files.
+
+### Milestone — Historical ASHE backfill completed
+
+**Date:** 12 December 2026
+
+Successfully acquired twelve annual ASHE editions covering 2015–2026.
+
+Historical acquisition resumed following the earlier HTTP 429 rate-limiting incident.
+
+### Incident — Historical workbook compatibility
+
+Historical validation identified a consistent workbook discovery failure across the 2015–2022 editions.
+
+All four editions from 2023–2026 passed validation, including geographical key uniqueness and one-to-one joins between earnings estimates and coefficients of variation.
+
+The earlier failures occurred before worksheet extraction, indicating a compatibility issue with the existing workbook discovery logic.
+
+The exact cause remains under investigation.
+
+### ED-032 — Historical source compatibility
+
+Source discovery logic must accommodate evidenced historical differences in file formats and naming conventions without weakening downstream data quality checks.
+
+Original archives will remain unchanged.
+
+Historical workbook inventories will be inspected before implementing compatibility changes.
+
+### Interview question
+
+**How did you handle historical schema evolution?**
+
+I tested each annual publication independently rather than assuming the current source structure applied historically. This revealed a compatibility boundary between the 2022 and 2023 releases. I isolated the failure to workbook discovery and began investigating the original archive structures before modifying the parser.

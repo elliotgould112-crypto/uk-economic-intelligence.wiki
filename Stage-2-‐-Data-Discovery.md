@@ -650,3 +650,43 @@ Investigate transforming wide rental metric families into a category-based analy
 Finalise the analytical grain following complete source profiling.
 
 **Status:** Acquisition and structural profiling complete. Detailed statistical profiling pending.
+
+### ED-050 — Non-GSS geographical entities
+
+PIPR contains eight Northern Irish Broad Rental Market Areas with a shared [z] geographical identifier.
+
+This produced 994 apparent duplicate geographical-month keys across 142 reporting periods.
+
+Investigation confirmed that these observations represent distinct geographical entities rather than duplicate records.
+
+Introduce stable internal geographical identifiers through an explicit configuration-driven mapping.
+
+Preserve official geographical codes separately from internal identifiers and original source values.
+
+### ED-051 — Methodological missingness validation
+
+The eighteen unavailable rental price and index observations were traced to Northern Ireland and its eight Broad Rental Market Areas for September and October 2026.
+
+This is consistent with the publisher's stated reporting lag.
+
+Missing observations must not be interpreted automatically as ingestion failures.
+
+### ED-052 — Rental category normalisation
+
+The source contains nine rental categories, each comprising four economic measures.
+
+The proposed normalised fact grain is geographical entity, reporting month, rental category and publication release.
+
+Bedroom count and property type represent alternative statistical breakdowns rather than jointly observed attributes.
+
+The expected normalised dataset contains 456,246 observations.
+
+### ED-053 — Shared geographical identity model
+
+Extend the shared geographical utility to accommodate both official GSS identifiers and source-specific internal geographical identifiers.
+
+Retain the original published identifier and record the origin of the resolved geographical identity.
+
+Official reference validation and geographical boundary harmonisation remain outstanding.
+
+**Status:** Source investigation complete. Final PIPR validation pending execution.

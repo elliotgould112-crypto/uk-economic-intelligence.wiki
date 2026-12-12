@@ -517,3 +517,21 @@ Implement geographical normalisation as a reusable utility rather than duplicati
 **How do you handle missing dimension keys?**
 
 I investigate whether the underlying observation is missing or whether only its identifier is unavailable. In the historical ASHE data, economic observations were present without geographical codes. I implemented a controlled reference lookup to recover identifiers while preserving the original source values and recording transformation lineage.
+
+### Root cause — Final unresolved 2015 geographical identifier
+
+The remaining unresolved national geography was published under the bilingual name "Wales / Cymru".
+
+The controlled geographical alias lookup was extended to associate this description with GSS code W92000004.
+
+### ED-041 — Geographical alias management
+
+Maintain explicit, configuration-driven geographical aliases to accommodate historical, bilingual and alternative source naming conventions.
+
+Avoid fuzzy matching for automatic geographical identifier assignment because incorrect mappings could silently compromise downstream economic analysis.
+
+The shared geographical normalisation utility is being integrated into the main ASHE validator.
+
+Unclassified observations and spreadsheet footnotes remain excluded from geographical analysis while original source archives are preserved.
+
+**Status:** Final regression validation pending.

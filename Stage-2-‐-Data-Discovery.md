@@ -404,3 +404,80 @@ The current implementation remains functional. Migration to python-calamine will
 ### Outcome
 
 The platform now has a validated historical earnings source supporting geographical analysis, statistical quality assessment and future housing affordability calculations.
+
+### Milestone — ASHE compatibility and geographical audit
+
+**Date:** 12 December 2026
+
+#### Excel engine compatibility
+
+Compared the existing xlrd/openpyxl parsing approach against python-calamine across all twelve annual ASHE editions.
+
+Results:
+
+- 24 workbook comparisons completed.
+- All exact analytical value comparisons passed.
+- No failed editions.
+- No geographical key discrepancies between engines.
+
+Calamine was selected as the replacement parsing engine, subject to final regression validation.
+
+#### Historical geographical audit
+
+- Geography-year observations: 4,912.
+- Valid median earnings estimates: 4,754.
+- Missing or suppressed estimates: 158.
+- Distinct geographical codes: 449.
+- Codes present across all twelve editions: 362.
+
+Identified changes in geographical reporting coverage, source naming conventions, administrative restructuring and geographical code replacement.
+
+### ED-035 — Excel engine migration
+
+Adopt python-calamine for historical XLS and XLSX ingestion following successful equivalence testing.
+
+Retain openpyxl for other Excel-related functionality.
+
+Retire xlrd after regression validation.
+
+### ED-036 — Separate geographical vintage from observation period
+
+Revised statistical publications may use geographical boundaries introduced after their economic reference period.
+
+Observation periods, publication versions and geographical boundary definitions must therefore be represented independently.
+
+### ED-037 — Authoritative geographical reference data
+
+The ONS Code History Database and associated geographical lookup products will provide authoritative geographical identifiers and change histories.
+
+Source-specific appearance and disappearance dates will not be treated as definitive administrative validity dates.
+
+### ED-038 — Historical geographical comparability
+
+Preserve observations using their original published geographical definitions.
+
+Introduce explicit geographical change mappings and comparability indicators.
+
+Do not reconstruct merged-area median earnings by averaging predecessor medians.
+
+### Interview questions
+
+**How did you migrate a deprecated dependency safely?**
+
+I ran exact analytical value comparisons across 24 workbooks spanning twelve annual releases before replacing the existing parsing engine. This established equivalence before dependency removal.
+
+**Why is an SCD Type 2 dimension insufficient for geographical restructuring?**
+
+An SCD Type 2 dimension preserves changing entity attributes, but mergers, splits and boundary changes require additional predecessor-successor relationships and comparability rules.
+
+**Why distinguish observation period from geographical boundary vintage?**
+
+Revised statistical publications may report historical economic observations using newer administrative boundaries. Assuming both dates are identical can produce incorrect geographical joins.
+
+### Remaining checks
+
+- Complete Calamine regression testing.
+- Remove xlrd.
+- Inspect 2015 uncoded geographical aggregates.
+- Acquire authoritative geographical history and lookup data.
+- Verify boundary vintages across economic sources.

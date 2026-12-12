@@ -738,3 +738,23 @@ Inspect individual ArcGIS item metadata, data and resource endpoints to establis
 Supplementary local authority hierarchy and historical boundary lookup services were identified but will only be acquired if the primary reference products are insufficient.
 
 **Status:** Catalogue discovery complete. Download endpoint investigation pending.
+
+### ED-062 — Binary response validation
+
+ArcGIS item inspection identified a downloadable ZIP attachment returned with an application/json content type.
+
+The original diagnostic script attempted JSON deserialisation and encountered a JSONDecodeError.
+
+Separate metadata requests from binary acquisition requests and inspect file signatures independently of HTTP content-type declarations.
+
+### ED-063 — Reference metadata inconsistencies
+
+The June 2026 Code History Database catalogue item contains a December 2025 reference date in its description.
+
+The descriptive archive size also differs from the attachment size reported by the download endpoint.
+
+Distinguish catalogue release titles, reference data vintages and actual downloaded file sizes.
+
+Validate archive contents and accompanying documentation before assigning authoritative reference dates.
+
+**Status:** Binary endpoint identified. Download signature confirmation pending.

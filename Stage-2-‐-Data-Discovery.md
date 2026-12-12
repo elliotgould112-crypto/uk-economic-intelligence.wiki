@@ -714,3 +714,27 @@ Prioritise geographical identifiers, classifications, historical validity dates,
 Exclude postcode-level, address-level and spatial boundary datasets from the initial analytical scope.
 
 **Status:** Source documentation inspected. REST catalogue discovery pending execution.
+
+### ED-059 — Official catalogue publisher verification
+
+The ArcGIS REST catalogue returned 28 entries for the Code History Database and 28 entries for the Register of Geographic Codes.
+
+Both selected products are published under the ONSGeography_data account and organisation ESMARspQHYMw9BZ9.
+
+Future automated searches will restrict product discovery using publisher organisation, owner, product type and product tags.
+
+### ED-060 — Publication date versus catalogue modification date
+
+Historical catalogue items may have been modified after newer statistical releases were published.
+
+Select reference editions using publication dates and version identifiers extracted from product metadata rather than relying solely on catalogue modification timestamps.
+
+### ED-061 — Catalogue resource resolution
+
+CSV Collection search results do not expose direct download URLs.
+
+Inspect individual ArcGIS item metadata, data and resource endpoints to establish the appropriate automated download mechanism.
+
+Supplementary local authority hierarchy and historical boundary lookup services were identified but will only be acquired if the primary reference products are insufficient.
+
+**Status:** Catalogue discovery complete. Download endpoint investigation pending.

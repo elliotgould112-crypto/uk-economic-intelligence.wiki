@@ -212,3 +212,62 @@ Statistical workbooks often contain introductory text, merged cells and multi-ro
 **Why preserve entire source archives when only one workbook is currently required?**
 
 Preserving the complete source supports reproducibility, auditing and future analytical expansion.
+
+### Milestone — ASHE physical schema discovery
+
+**Date:** 12 December 2026
+
+Both the 2025 revised and 2026 provisional earnings editions were profiled.
+
+The selected estimates and coefficients-of-variation worksheets share a consistent observed structure of 406 rows and 20 columns.
+
+Multi-row headers, geographical codes, earnings estimates, statistical quality legends and footnotes were identified.
+
+### ED-024 — Preserve statistical suppression reasons
+
+Statistical suppression indicators will be retained separately from numeric observations.
+
+Unreliable, disclosive, unavailable and inapplicable values represent different business meanings and must not be indiscriminately converted into zero.
+
+### ED-025 — Normalise geographical identifiers
+
+ASHE geographical codes may contain leading apostrophes.
+
+Identifiers will be standardised before joining with other geographical datasets, while original source values remain available in Bronze.
+
+### ED-026 — Validate join cardinality
+
+Earnings estimates and statistical quality measures will be joined by geographical identifier within the same reporting year, employment category and publication version.
+
+One-to-one join validation will prevent unintended record multiplication.
+
+### ED-027 — Preserve reporting-period semantics
+
+ASHE annual earnings relate to the tax year ending 5 April, rather than a calendar-year average.
+
+The analytical model will preserve this distinction when integrating annual earnings with monthly housing and rental data.
+
+### Interview questions
+
+**How did you ingest complex Excel spreadsheets?**
+
+I inspected the physical cell structure before implementing targeted extraction logic. This allowed me to identify multi-row headers, relevant columns, footnotes and statistical suppression symbols.
+
+**How do you prevent incorrect joins?**
+
+I establish the expected grain, test key uniqueness, standardise identifiers and enforce the expected join cardinality.
+
+**Can local authority median earnings be averaged to obtain a national median?**
+
+No. Medians are non-additive statistics. National or regional medians should be obtained directly from published estimates.
+
+**How do you communicate survey uncertainty?**
+
+I retain coefficients of variation alongside earnings estimates and use publisher-defined quality classifications.
+
+### Outstanding validation
+
+- Confirm unique geographical keys.
+- Confirm matching estimate and CV records.
+- Validate earlier historical editions.
+- Implement automated historical acquisition.

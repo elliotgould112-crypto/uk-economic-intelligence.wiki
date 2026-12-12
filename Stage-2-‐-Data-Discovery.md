@@ -690,3 +690,27 @@ Retain the original published identifier and record the origin of the resolved g
 Official reference validation and geographical boundary harmonisation remain outstanding.
 
 **Status:** Source investigation complete. Final PIPR validation pending execution.
+
+### Stage 2.8 — Geographical reference discovery
+
+**Date:** 12 December 2026
+
+### ED-056 — Platform-independent geographical reference acquisition
+
+The ONS Code History Database documentation confirms that geographical reference information is available through Microsoft Access databases and downloadable CSV collections.
+
+Select CSV reference products to ensure compatibility with macOS, Python and Databricks without introducing Microsoft Access dependencies.
+
+### ED-057 — REST catalogue discovery
+
+Investigate the ArcGIS REST catalogue API to discover official ONS geographical reference products programmatically.
+
+Verify publisher identity, product metadata, publication version and downloadable resources before implementing automated acquisition.
+
+### ED-058 — Geographical reference scope
+
+Prioritise geographical identifiers, classifications, historical validity dates, administrative changes and hierarchy relationships.
+
+Exclude postcode-level, address-level and spatial boundary datasets from the initial analytical scope.
+
+**Status:** Source documentation inspected. REST catalogue discovery pending execution.

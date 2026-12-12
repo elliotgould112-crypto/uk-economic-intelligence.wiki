@@ -271,3 +271,34 @@ I retain coefficients of variation alongside earnings estimates and use publishe
 - Confirm matching estimate and CV records.
 - Validate earlier historical editions.
 - Implement automated historical acquisition.
+
+### Incident — ONS HTTP 429 rate limiting
+
+**Date:** 12 December 2026
+
+During historical ASHE backfilling, the ONS returned HTTP 429 (Too Many Requests) when attempting to acquire the 2019 revised edition.
+
+Previously downloaded archives remained intact.
+
+**Root cause:** Server-side request rate limiting. The precise request threshold and reset window have not been established.
+
+### ED-031 — Resilient HTTP acquisition
+
+The ingestion module was updated to incorporate:
+
+- Persistent HTTP sessions.
+- Automatic retries for transient HTTP failures.
+- Exponential backoff.
+- Support for Retry-After response headers.
+- Delays between successful downloads.
+- Bounded retry attempts.
+
+Existing archive validation and skip logic allow interrupted backfills to resume without unnecessarily downloading previously acquired files.
+
+**Status:** Implementation proposed; execution validation pending.
+
+### Interview question
+
+**How do you handle API rate limiting and transient network failures in ingestion pipelines?**
+
+During historical data acquisition, I encountered HTTP 429 responses from the ONS. I introduced bounded automatic retries, exponential backoff and support for server-provided Retry-After headers. Existing archive validation and idempotent acquisition logic allowed the interrupted backfill to resume without duplicating previously acquired files.

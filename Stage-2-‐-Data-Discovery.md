@@ -615,3 +615,38 @@ Introduce a generic Excel workbook profiler using Calamine.
 Reuse common profiling functionality across statistical datasets rather than developing unnecessary source-specific diagnostic scripts.
 
 **Status:** Source discovery complete. Downloader and workbook profiling implementation pending execution validation.
+
+### Milestone — PIPR automated acquisition completed
+
+**Date:** 12 December 2026
+
+- Successfully discovered 33 monthly ONS PIPR editions.
+- Automatically acquired the latest available release, dated 18 November 2026.
+- Downloaded and integrity-validated an 18 MB Excel workbook.
+- Confirmed repeat-execution safety by validating and skipping an existing download.
+- Successfully used Calamine for Excel parsing.
+- Implemented a reusable Excel workbook profiler.
+- Identified one analytical worksheet containing 40 source columns.
+- Confirmed that the published dataset covers monthly observations from January 2015 onwards.
+
+### ED-047 — Rental statistical missingness
+
+Distinguish unavailable observations ([x]) from inapplicable observations ([z]).
+
+Preserve source missingness semantics when converting measures to nullable numeric types.
+
+### ED-048 — Rental index precision and methodology
+
+Retain January 2023 as the rental index base period.
+
+Preserve published numeric precision and distinguish rental levels from rental price indices.
+
+Document that PIPR covers new and existing tenancies and is not seasonally adjusted.
+
+### ED-049 — Candidate rental fact normalisation
+
+Investigate transforming wide rental metric families into a category-based analytical fact table.
+
+Finalise the analytical grain following complete source profiling.
+
+**Status:** Acquisition and structural profiling complete. Detailed statistical profiling pending.

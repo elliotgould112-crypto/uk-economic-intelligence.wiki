@@ -758,3 +758,35 @@ Distinguish catalogue release titles, reference data vintages and actual downloa
 Validate archive contents and accompanying documentation before assigning authoritative reference dates.
 
 **Status:** Binary endpoint identified. Download signature confirmation pending.
+
+### ED-064 — ArcGIS binary endpoint resolution
+
+Confirmed that both geographical reference products expose downloadable archives through the ArcGIS item data endpoint.
+
+Removing the JSON response-format parameter from binary requests resolved the misleading content-type declaration.
+
+Both products returned successful HTTP responses, application/zip content types and valid ZIP signatures.
+
+### ED-065 — Catalogue pagination and release selection
+
+Implement paginated catalogue searches restricted to the official ONS publisher organisation, account, product type and product tags.
+
+Select releases using parsed publication months and version numbers rather than catalogue modification timestamps alone.
+
+### ED-066 — Acquisition metadata and checksums
+
+Introduce source-specific JSON acquisition manifests containing publication metadata, source item identifiers, acquisition timestamps, archive sizes and SHA-256 checksums.
+
+Validate existing archives against their recorded checksums before skipping repeat acquisition.
+
+Preserve publisher metadata for subsequent provenance and reference vintage assessment.
+
+A shared acquisition manifest framework will be developed during Stage 3.
+
+### ED-067 — Non-destructive reference archive profiling
+
+Inspect ZIP inventories and preliminary CSV schemas without extracting complete reference datasets.
+
+Identify relevant geographical reference tables before implementing selective ingestion.
+
+**Status:** Binary download endpoints verified. Automated acquisition and archive profiling pending execution validation.

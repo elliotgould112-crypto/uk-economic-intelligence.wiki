@@ -535,3 +535,53 @@ The shared geographical normalisation utility is being integrated into the main 
 Unclassified observations and spreadsheet footnotes remain excluded from geographical analysis while original source archives are preserved.
 
 **Status:** Final regression validation pending.
+
+### Milestone — ASHE final historical regression validation
+
+**Date:** 12 December 2026
+
+#### Final dataset statistics
+
+- Historical coverage: 2015–2026.
+- Annual editions validated: 12/12.
+- Geography-year observations: 4,928.
+- Valid median earnings estimates: 4,770.
+- Missing or suppressed estimates: 158.
+- Median earnings completeness: 96.79%.
+- Duplicate geographical keys: 0.
+- Unmatched statistical quality records: 0.
+- Recovered geographical identifiers: 16.
+
+#### Dependency migration
+
+Calamine successfully replaced xlrd for historical Excel parsing.
+
+All twelve annual editions passed regression validation following dependency removal.
+
+Installed dependency versions:
+
+- pandas: 3.1.2
+- python-calamine: 0.10.0
+- openpyxl: 3.1.5
+
+#### ED-042 — Dependency reproducibility
+
+Final engineering validation identified a malformed requirements entry combining Ruff and BeautifulSoup.
+
+An internally consistent installed environment does not guarantee that its dependency specification is valid.
+
+Dependency validation must therefore include both installed-package consistency checks and verification that declared requirements can be resolved.
+
+#### ED-043 — Historical audit preservation
+
+The original Excel engine compatibility audit is retained as historical engineering evidence.
+
+Archived diagnostic scripts are distinguished from active ingestion and transformation code.
+
+#### Outstanding work
+
+- Complete final repository linting checks.
+- Verify corrected dependency declarations.
+- Confirm post-recovery geographical coverage statistics.
+- Acquire authoritative geographical reference data.
+- Implement production ingestion and transformation tests in subsequent stages.
